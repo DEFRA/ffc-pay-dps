@@ -7,7 +7,6 @@ ARG PARENT_VERSION
 LABEL uk.gov.defra.ffc.parent-image=defradigital/node-development:${PARENT_VERSION}
 
 ARG PORT
-ARG PORT_DEBUG
 ENV PORT ${PORT}
 EXPOSE ${PORT}
 
