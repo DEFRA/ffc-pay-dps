@@ -8,6 +8,10 @@ services:
     depends_on:
       - ffc-pay-dps-postgres
       - ffc-pay-batch-azurite
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-dps-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -34,6 +38,8 @@ services:
 
   ffc-pay-dps-postgres:
     image: postgres:16.5-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_pay_dps
       POSTGRES_PASSWORD: ppp
@@ -42,5 +48,7 @@ services:
   ffc-pay-batch-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --skipApiVersionCheck --blobHost 0.0.0.0"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-pay-batch-azurite
